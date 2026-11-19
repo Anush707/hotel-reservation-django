@@ -55,7 +55,7 @@ class Reservation(models.Model):
     def clean(self):
         if self.check_in and self.check_out:
             if self.check_out <= self.check_in:
-                raise ValidationError("Check-out date must be after check-in date.")
+                raise ValidationError("Check-out date must be after check-in date...")
 
             if self.room_id and self.status == "confirmed":
                 overlapping = Reservation.objects.filter(
