@@ -2,7 +2,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 
-#comment for example
+
 class Room(models.Model):
     ROOM_TYPES = [
         ("single", "Single"),
@@ -67,8 +67,6 @@ class Reservation(models.Model):
 
                 if overlapping.exists():
                     raise ValidationError("This room is already booked for those dates.")
-
-                    
 
     def save(self, *args, **kwargs):
         self.full_clean()
