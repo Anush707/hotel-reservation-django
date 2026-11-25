@@ -68,8 +68,7 @@ class Reservation(models.Model):
                 if overlapping.exists():
                     raise ValidationError("This room is already booked for those dates.")
 
-                    def summary(self):
-        return f"Booking: {self}"
+                    
 
     def save(self, *args, **kwargs):
         self.full_clean()
