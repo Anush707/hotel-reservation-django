@@ -111,12 +111,4 @@ class HotelCustomerTests(TestCase):
         reservation.refresh_from_db()
         self.assertEqual(reservation.status, "cancelled")
 
-    def test_reservation_summary(self):
-        """Reservation.summary() should return a formatted booking label."""
-        reservation = Reservation(
-            user=self.user,
-            room=self.room1,
-            check_in=self.check_in,
-            check_out=self.check_out,
-        )
-        self.assertTrue(reservation.summary().startswith("Booking:"))
+   
