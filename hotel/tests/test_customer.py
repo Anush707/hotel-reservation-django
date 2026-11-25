@@ -115,3 +115,8 @@ class HotelCustomerTests(TestCase):
         def test_reservation_summary(self):
         r = Reservation()
         self.assertTrue(r.summary().startswith("Booking:"))
+
+
+        def test_reservation_summary(self):
+        r = Reservation(user=self.user, room=self.room)
+        self.assertTrue(r.summary().startswith("Booking:"))
