@@ -111,5 +111,5 @@ class HotelCustomerTests(TestCase):
         reservation.refresh_from_db()
         self.assertEqual(reservation.status, "cancelled")
 
-   def test_reservation_summary(self):
+    def test_reservation_summary(self):
         self.assertIn("Booking:", Reservation(user=self.user, room=self.room1).summary())
