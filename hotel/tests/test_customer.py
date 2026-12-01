@@ -110,3 +110,5 @@ class HotelCustomerTests(TestCase):
         self.assertRedirects(response, reverse("my_reservations"))
         reservation.refresh_from_db()
         self.assertEqual(reservation.status, "cancelled")
+
+    
