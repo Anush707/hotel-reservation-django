@@ -75,6 +75,4 @@ class Reservation(models.Model):
     def __str__(self):
         return f"{self.user.username} - Room {self.room.room_number} ({self.check_in} to {self.check_out})"
 
-    @property
-    def nights(self):
-        return (self.check_out - self.check_in).days
+    
