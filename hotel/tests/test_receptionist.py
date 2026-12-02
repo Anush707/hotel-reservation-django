@@ -137,7 +137,7 @@ class ReceptionistTests(TestCase):
             check_out=date.today() + timedelta(days=25),
             status="confirmed",
         )
-
+    #CICD Demonstration
         self.client.login(
             username="receptionist",
             password="testpassword123"
