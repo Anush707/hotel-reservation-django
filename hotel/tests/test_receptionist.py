@@ -95,7 +95,7 @@ class ReceptionistTests(TestCase):
                 "status": "confirmed",
             },
         )
-
+    #CICD Demonstration
         self.assertEqual(response.status_code, 302)
 
         self.reservation.refresh_from_db()
