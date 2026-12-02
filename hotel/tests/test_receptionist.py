@@ -74,7 +74,7 @@ class ReceptionistTests(TestCase):
         response = self.client.get(
             reverse("receptionist_dashboard")
         )
-
+    #Demonstate CICD
         self.assertEqual(response.status_code, 403)
 
     def test_receptionist_can_update_reservation(self):
