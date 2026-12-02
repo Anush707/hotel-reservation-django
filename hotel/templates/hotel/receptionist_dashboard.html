@@ -13,6 +13,7 @@
     <!-- Reservation filters -->
     <form method="GET" class="row g-3 mb-4">
 
+        <!-- Filter by status -->
         <div class="col-md-4">
             <label class="form-label">Filter by status</label>
             <select name="status" class="form-select">
@@ -28,6 +29,7 @@
             </select>
         </div>
 
+        <!-- Filter by room -->
         <div class="col-md-4">
             <label class="form-label">Filter by room</label>
             <select name="room" class="form-select">
@@ -41,10 +43,23 @@
             </select>
         </div>
 
+        <!-- Filter by check-in date -->
+        <div class="col-md-4">
+            <label class="form-label">Filter by check-in date</label>
+            <input
+                type="date"
+                name="check_in_date"
+                class="form-control"
+                value="{{ selected_check_in_date }}"
+            >
+        </div>
+
+        <!-- Filter buttons -->
         <div class="col-md-4 d-flex align-items-end gap-2">
             <button type="submit" class="btn btn-primary">
                 Apply filters
             </button>
+
             <a href="{% url 'receptionist_dashboard' %}"
                class="btn btn-secondary">
                 Reset
@@ -114,4 +129,3 @@
 
 </div>
 {% endblock %}
-    

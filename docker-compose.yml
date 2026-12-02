@@ -32,6 +32,8 @@ services:
              python manage.py runserver 0.0.0.0:8000"
     ports:
       - "8000:8000"
+    volumes:
+      - .:/app
     environment:
       SECRET_KEY: django-insecure-docker-dev-key-tt00bi74
       DEBUG: "True"

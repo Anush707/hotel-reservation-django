@@ -127,3 +127,40 @@ class ReceptionistTests(TestCase):
             self.reservation.status,
             "cancelled"
         )
+
+    def test_receptionist_can_filter_reservations_by_check_in_date(self):
+        # Create another reservation with a different check-in date
+        other_reservation = Reservation.objects.create(
+            user=self.customer,
+            room=self.room2,
+            check_in=date.today() + timedelta(days=20),
+            check_out=date.today() + timedelta(days=25),
+            status="confirmed",
+        )
+
+        self.client.login(
+            username="receptionist",
+            password="testpassword123"
+        )
+
+        response = self.client.get(
+            reverse("receptionist_dashboard"),
+            {
+                "check_in_date": self.reservation.check_in.isoformat()
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        reservations = response.context["reservations"]
+
+        # Only the reservation matching the selected date should appear
+        self.assertEqual(reservations.count(), 1)
+        self.assertEqual(
+            reservations.first().id,
+            self.reservation.id
+        )
+        self.assertNotEqual(
+            reservations.first().id,
+            other_reservation.id
+        )

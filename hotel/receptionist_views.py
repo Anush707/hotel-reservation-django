@@ -38,17 +38,28 @@ def receptionist_dashboard(request):
         "user", "room"
     ).all()
 
+    # Get filter values from the URL
     status = request.GET.get("status")
     room = request.GET.get("room")
+    check_in_date = request.GET.get("check_in_date")
 
+    # Filter by reservation status
     if status in ["confirmed", "cancelled"]:
         reservations = reservations.filter(status=status)
 
+    # Filter by room number
     if room:
         reservations = reservations.filter(
             room__room_number=room
         )
 
+    # Filter by check-in date
+    if check_in_date:
+        reservations = reservations.filter(
+            check_in=check_in_date
+        )
+
+    # Get available room numbers for the room filter
     rooms = Reservation.objects.select_related("room").values_list(
         "room__room_number", flat=True
     ).distinct()
@@ -61,6 +72,7 @@ def receptionist_dashboard(request):
             "rooms": rooms,
             "selected_status": status,
             "selected_room": room,
+            "selected_check_in_date": check_in_date,
         },
     )
 
