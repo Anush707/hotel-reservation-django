@@ -111,4 +111,4 @@ class HotelCustomerTests(TestCase):
         reservation.refresh_from_db()
         self.assertEqual(reservation.status, "cancelled")
 
-    
+ 
